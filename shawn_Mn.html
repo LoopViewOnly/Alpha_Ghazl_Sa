@@ -1,0 +1,113 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Viewport settings for responsive layout across mobile, tablet, and desktop -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shawn Mendes — Biography</title>
+    <!-- Load Inter font for clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS for layout and responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#0f1115',
+                        card: '#171a21',
+                        ink: '#e6e9ef',
+                        muted: '#a0a8b8',
+                        accent: '#7aa2f7',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Subtle radial backdrop matching the dark theme palette */
+        body {
+            background: radial-gradient(circle at top, #1b2030, #0f1115 60%);
+            color: #e6e9ef;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased px-4 py-8 sm:py-12">
+    <!-- Main centered biography card -->
+    <main class="mx-auto w-full max-w-3xl rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+        <!-- Header with portrait image, name, and subtitle -->
+        <header class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-7 pb-7 border-b border-white/[0.08]">
+            <img
+                class="w-full sm:w-48 h-64 sm:h-48 object-cover rounded-2xl border border-white/[0.08] shrink-0"
+                src="https://i.abcnewsfe.com/a/4f991ee0-4810-40d1-941a-756de2ec2756/shawn-mendes-gty-jt-250529_1748548510437_hpMain_1x1.jpg?w=992"
+                alt="Shawn Mendes portrait"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/171a21/e6e9ef?text=Shawn+Mendes';"
+            >
+            <div class="min-w-0">
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Shawn Mendes</h1>
+                <p class="mt-2 text-sm sm:text-base text-muted">
+                    Canadian singer, songwriter, and musician &middot; Born August 8, 1998
+                </p>
+            </div>
+        </header>
+
+        <!-- Intro section -->
+        <section class="mt-7">
+            <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-accent">Intro</h2>
+            <p class="mt-2.5 text-[15px] sm:text-base leading-relaxed text-ink">
+                Shawn Peter Raul Mendes (/ˈmɛndɛz/ MEN-dez, European Portuguese: [ˈmẽdɨʃ]; born August 8, 1998)
+                is a Canadian singer, songwriter, and musician. Mendes gained early recognition for posting popular
+                song covers on the social media platforms YouTube and Vine. He later signed to Island Records and
+                released his self-titled debut EP in 2014.
+            </p>
+        </section>
+
+        <!-- Biography section -->
+        <section class="mt-7">
+            <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-accent">His Life</h2>
+            <p class="mt-2.5 text-[15px] sm:text-base leading-relaxed text-ink">
+                Shawn Peter Raul Mendes was born on August 8, 1998, in Toronto, to English mother Karen (née Rayment)
+                and Portuguese father Manuel Mendes, and was raised in Pickering, Ontario. His mother is a real estate
+                agent, while his father is a businessman from the Algarve who sells bar and restaurant supplies in
+                Toronto. He has a younger sister named Aaliyah. He was raised in a religious family and played youth
+                soccer with Pickering FC. Mendes graduated from Pine Ridge Secondary School in June 2016, where he
+                played ice hockey and soccer, joined his high school glee club, and crafted his stage presence in
+                acting lessons (leading as Prince Charming at one point). He also auditioned for the Disney Channel
+                in Toronto.
+            </p>
+        </section>
+
+        <!-- Discography section -->
+        <section class="mt-7">
+            <h2 class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-accent">His Albums</h2>
+            <ul class="mt-3 grid gap-2.5">
+                <li class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 transition-colors hover:border-accent/40">
+                    <strong class="font-semibold text-ink">Handwritten</strong>
+                    <span class="text-sm text-muted">2015</span>
+                </li>
+                <li class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 transition-colors hover:border-accent/40">
+                    <strong class="font-semibold text-ink">Illuminate</strong>
+                    <span class="text-sm text-muted">2016 &middot; 10th Anniversary Edition released in 2026</span>
+                </li>
+                <li class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 transition-colors hover:border-accent/40">
+                    <strong class="font-semibold text-ink">Shawn Mendes</strong>
+                    <span class="text-sm text-muted">2018</span>
+                </li>
+                <li class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 transition-colors hover:border-accent/40">
+                    <strong class="font-semibold text-ink">Wonder</strong>
+                    <span class="text-sm text-muted">2020</span>
+                </li>
+                <li class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 transition-colors hover:border-accent/40">
+                    <strong class="font-semibold text-ink">Shawn</strong>
+                    <span class="text-sm text-muted">2024</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

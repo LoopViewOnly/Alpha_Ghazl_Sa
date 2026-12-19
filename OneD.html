@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Direction • 2010 – 2016 Tribute</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat, Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            900: '#881337',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Refined Dark Editorial Background & Ambient Glows */
+        body {
+            background-color: #09090b;
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+
+        .ambient-glow-top {
+            position: fixed;
+            top: -15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85vw;
+            height: 55vh;
+            background: radial-gradient(ellipse at center, rgba(225, 29, 72, 0.16) 0%, rgba(136, 19, 55, 0.05) 45%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-glow-bottom {
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 55vw;
+            height: 55vh;
+            background: radial-gradient(circle, rgba(190, 18, 60, 0.12) 0%, transparent 65%);
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Subtle Noise Texture for Editorial Depth */
+        .bg-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Glassmorphic Card Surface */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Interactive Album Card Hover */
+        .album-card {
+            background: linear-gradient(145deg, rgba(30, 30, 35, 0.78), rgba(18, 18, 22, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .album-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(225, 29, 72, 0.55);
+            box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.75),
+                        0 0 25px rgba(225, 29, 72, 0.16);
+        }
+
+        /* Featured Cover Soft Glow */
+        .cover-glow {
+            box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85),
+                        0 0 45px -5px rgba(225, 29, 72, 0.32);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Citation Pill */
+        .cite {
+            font-size: 0.7rem;
+            color: #fb7185;
+            vertical-align: super;
+            font-weight: 500;
+            opacity: 0.85;
+            margin-left: 1px;
+        }
+
+        /* Subtle Top Scroll Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #be123c, #f43f5e, #fb7185);
+            width: 0%;
+            z-index: 50;
+            transition: width 0.1s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-grid min-h-screen antialiased selection:bg-crimson-600 selection:text-white">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="progress-bar"></div>
+
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow-top"></div>
+    <div class="ambient-glow-bottom"></div>
+
+    <!-- Minimal Sticky Navigation -->
+    <nav class="sticky top-0 z-40 border-b border-white/5 bg-zinc-950/75 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="font-display font-extrabold tracking-tight text-white text-lg flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-crimson-600 shadow-[0_0_12px_#e11d48]"></span>
+                1D<span class="text-zinc-500 font-normal text-sm hidden sm:inline">/ Editorial</span>
+            </a>
+            <div class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-zinc-400">
+                <a href="#intro" class="hover:text-white transition-colors">Intro</a>
+                <a href="#history" class="hover:text-white transition-colors">History</a>
+                <a href="#discography" class="hover:text-white transition-colors">Discography</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-24 sm:pt-16 sm:pb-32 space-y-20 sm:space-y-28">
+
+        <!-- 1. HERO SECTION -->
+        <header class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Text Column -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal visible">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-crimson-500/30 bg-crimson-950/40 text-crimson-300 text-xs font-semibold tracking-widest uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-pulse"></span>
+                    2010 – 2016 • Pop Boy Band
+                </div>
+
+                <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.05]">
+                    One <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson-400 via-crimson-500 to-rose-300">Direction</span>
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-xl text-zinc-300/90 max-w-xl mx-auto lg:mx-0">
+                    Five solo hopefuls united in London who reshaped global pop music and captured a generation.
+                </p>
+
+                <!-- Subtle Stats Badges -->
+                <div class="pt-4 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
+                    <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center border border-white/10">
+                        <div class="font-display font-extrabold text-lg sm:text-2xl text-white">70M+</div>
+                        <div class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 uppercase tracking-wider">Records Sold</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center border border-white/10">
+                        <div class="font-display font-extrabold text-lg sm:text-2xl text-crimson-400">5</div>
+                        <div class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 uppercase tracking-wider">Studio Albums</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center border border-white/10">
+                        <div class="font-display font-extrabold text-lg sm:text-2xl text-white">2010</div>
+                        <div class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 uppercase tracking-wider">Formed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Featured Album Cover Column -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end reveal visible">
+                <div class="relative group w-full max-w-[340px] sm:max-w-[380px]">
+                    <!-- Decorative Offset Frame -->
+                    <div class="absolute -inset-2 rounded-[28px] bg-gradient-to-tr from-crimson-700/40 via-transparent to-rose-400/30 opacity-75 blur-sm group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative overflow-hidden rounded-3xl cover-glow border border-white/15 bg-zinc-900">
+                        <img
+                            src="https://cdn-images.dzcdn.net/images/cover/95f254f5a4b63ed50250e64386343ec8/0x1900-000000-80-0-0.jpg"
+                            alt="One Direction featured album cover"
+                            class="w-full h-auto aspect-square object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
+                            onerror="this.src='https://placehold.co/600x600/18181b/e11d48?text=One+Direction'"
+                        >
+                        <!-- Subtle Bottom Gradient Caption -->
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5">
+                            <p class="text-[11px] uppercase tracking-widest text-crimson-300 font-semibold">Featured Era</p>
+                            <p class="font-display font-bold text-white text-base">1D Legacy Collection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. INTRO SECTION -->
+        <section id="intro" class="scroll-mt-24 reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 relative overflow-hidden">
+                <!-- Accent Left Bar -->
+                <div class="absolute left-0 top-8 bottom-8 w-1 bg-gradient-to-b from-crimson-500 via-crimson-600 to-transparent rounded-r-full"></div>
+
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="text-xs font-display font-bold uppercase tracking-[0.2em] text-crimson-400">01 / Overview</span>
+                    <div class="h-px flex-1 bg-white/10"></div>
+                </div>
+
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-5">Intro</h2>
+
+                <p class="text-zinc-200 text-base sm:text-lg leading-relaxed font-light">
+                    One Direction, often shortened to 1D, were an English–Irish pop boy band formed in London in 2010. The group consisted of Niall Horan, Liam Payne, Harry Styles, Louis Tomlinson and Zayn Malik (until his departure in 2015). The group sold over 70 million records worldwide, making them one of the best-selling boy bands of all time, before going on an indefinite hiatus in 2016.
+                </p>
+
+                <!-- Band Member Pills -->
+                <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-2.5">
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-200">Niall Horan</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-200">Liam Payne</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-200">Harry Styles</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-200">Louis Tomlinson</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-crimson-950/50 border border-crimson-500/30 text-crimson-200">Zayn Malik (2010–2015)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HISTORY SECTION -->
+        <section id="history" class="scroll-mt-24 reveal">
+            <div class="mb-8 flex items-end justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs font-display font-bold uppercase tracking-[0.2em] text-crimson-400">02 / Origins</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">History</h2>
+                </div>
+                <span class="hidden sm:inline-block text-xs text-zinc-500 font-medium tracking-wider uppercase">23 July 2010 • The X Factor</span>
+            </div>
+
+            <div class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 space-y-6 text-zinc-300 text-[15px] sm:text-base leading-[1.85]">
+                <p>
+                    Niall Horan, Zayn Malik, Liam Payne, Harry Styles, and Louis Tomlinson auditioned as solo candidates for the 2010 series of the British singing competition <em class="text-white font-medium not-italic">The X Factor</em>.<span class="cite">[1]</span> They all failed to progress in the "Boys" category at the bootcamp stage of the competition, but were instead put together to form a five-piece boy band on <strong class="text-white font-semibold">23 July 2010</strong>,<span class="cite">[2][3]: 227</span> thus qualifying for the "Groups" category.<span class="cite">[4]</span>
+                </p>
+
+                <!-- Editorial Pull Quote Highlight -->
+                <blockquote class="my-6 pl-5 border-l-2 border-crimson-500 py-1 bg-crimson-950/15 rounded-r-xl pr-4">
+                    <p class="font-serif italic text-lg sm:text-xl text-white/95 leading-snug">
+                        "They were confident, fun, like a gang of friends, and kind of fearless as well."
+                    </p>
+                    <footer class="mt-2 text-xs uppercase tracking-widest text-crimson-400 font-display font-semibold">
+                        — Simon Cowell
+                    </footer>
+                </blockquote>
+
+                <p>
+                    The American singer Nicole Scherzinger, a guest judge, and long-time judge Simon Cowell both claimed to have come up with the idea of forming the band.<span class="cite">[1][5]</span> In 2013, Cowell said that it "took [him] 10 minutes to put them together as a group".<span class="cite">[5]</span> In 2022, <em class="text-white font-medium not-italic">The X Factor</em> released previously unseen footage showing that Scherzinger did play a significant role in forming the band.<span class="cite">[6][7]</span> The video revealed Horan being chosen as the band's first member, followed by Styles, Tomlinson, Payne, and Malik.<span class="cite">[8]</span>
+                </p>
+
+                <p>
+                    Styles came up with the band's name,<span class="cite">[9]</span> which has since been commonly abbreviated to 1D.<span class="cite">[3]: 226</span> For their qualifying song at the judges' houses, and their first song as a group, One Direction sang an acoustic version of <strong class="text-white font-semibold">"Torn"</strong>.<span class="cite">[10][11][12]</span> Cowell later commented that their performance convinced him that they "were confident, fun, like a gang of friends, and kind of fearless as well".<span class="cite">[13]</span> Within the first four weeks of the live shows, they were his final act in the competition. The group quickly gained popularity in the UK,<span class="cite">[13]</span> becoming a fan favourite on the show with a large online following.<span class="cite">[14]</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. DISCOGRAPHY SECTION -->
+        <section id="discography" class="scroll-mt-24 reveal">
+            <div class="mb-10">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-xs font-display font-bold uppercase tracking-[0.2em] text-crimson-400">03 / Studio Albums</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Discography</h2>
+                <p class="text-zinc-400 mt-2 text-sm sm:text-base max-w-xl">
+                    Five consecutive chart-defining studio albums released between 2011 and 2015.
+                </p>
+            </div>
+
+            <!-- Stylish Interactive Album Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- Album 1 -->
+                <article class="album-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" data-album="Up All Night (2011)" data-desc="The debut album featuring the breakout hit &quot;What Makes You Beautiful&quot;.">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-display font-bold px-2.5 py-1 rounded-md bg-crimson-600/20 text-crimson-400 border border-crimson-500/25">2011</span>
+                            <span class="text-zinc-600 font-display font-black text-2xl group-hover:text-crimson-500/50 transition-colors">01</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-crimson-300 transition-colors">Up All Night</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mt-3">
+                            The debut album featuring the breakout hit <span class="text-zinc-200 font-medium">"What Makes You Beautiful"</span>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500 group-hover:text-crimson-400 transition-colors">
+                        <span class="uppercase tracking-wider font-semibold">Debut Album</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <!-- Album 2 -->
+                <article class="album-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" data-album="Take Me Home (2012)" data-desc="The sophomore album containing &quot;Live While We're Young&quot; and &quot;Little Things&quot;.">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-display font-bold px-2.5 py-1 rounded-md bg-crimson-600/20 text-crimson-400 border border-crimson-500/25">2012</span>
+                            <span class="text-zinc-600 font-display font-black text-2xl group-hover:text-crimson-500/50 transition-colors">02</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-crimson-300 transition-colors">Take Me Home</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mt-3">
+                            The sophomore album containing <span class="text-zinc-200 font-medium">"Live While We're Young"</span> and <span class="text-zinc-200 font-medium">"Little Things"</span>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500 group-hover:text-crimson-400 transition-colors">
+                        <span class="uppercase tracking-wider font-semibold">Sophomore Album</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <!-- Album 3 -->
+                <article class="album-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" data-album="Midnight Memories (2013)" data-desc="The third album featuring &quot;Best Song Ever&quot; and &quot;Story of My Life&quot;.">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-display font-bold px-2.5 py-1 rounded-md bg-crimson-600/20 text-crimson-400 border border-crimson-500/25">2013</span>
+                            <span class="text-zinc-600 font-display font-black text-2xl group-hover:text-crimson-500/50 transition-colors">03</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-crimson-300 transition-colors">Midnight Memories</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mt-3">
+                            The third album featuring <span class="text-zinc-200 font-medium">"Best Song Ever"</span> and <span class="text-zinc-200 font-medium">"Story of My Life"</span>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500 group-hover:text-crimson-400 transition-colors">
+                        <span class="uppercase tracking-wider font-semibold">Third Album</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <!-- Album 4 -->
+                <article class="album-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer" data-album="FOUR (2014)" data-desc="The fourth consecutive number-one album, featuring &quot;Steal My Girl&quot; and &quot;Night Changes&quot;.">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-display font-bold px-2.5 py-1 rounded-md bg-crimson-600/20 text-crimson-400 border border-crimson-500/25">2014</span>
+                            <span class="text-zinc-600 font-display font-black text-2xl group-hover:text-crimson-500/50 transition-colors">04</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-crimson-300 transition-colors">FOUR</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mt-3">
+                            The fourth consecutive number-one album, featuring <span class="text-zinc-200 font-medium">"Steal My Girl"</span> and <span class="text-zinc-200 font-medium">"Night Changes"</span>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500 group-hover:text-crimson-400 transition-colors">
+                        <span class="uppercase tracking-wider font-semibold">#1 Album</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <!-- Album 5 (Spans 2 columns on md/lg for a balanced editorial grid) -->
+                <article class="album-card rounded-2xl p-6 md:col-span-2 lg:col-span-2 flex flex-col justify-between group cursor-pointer relative overflow-hidden" data-album="Made in the A.M. (2015)" data-desc="The fifth and final studio album featuring &quot;Drag Me Down&quot; and &quot;Perfect&quot;.">
+                    <div class="absolute right-0 bottom-0 w-48 h-48 bg-crimson-600/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-display font-bold px-2.5 py-1 rounded-md bg-crimson-600/20 text-crimson-400 border border-crimson-500/25">2015</span>
+                            <span class="text-zinc-600 font-display font-black text-2xl group-hover:text-crimson-500/50 transition-colors">05</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white group-hover:text-crimson-300 transition-colors">Made in the A.M.</h3>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mt-3 max-w-xl">
+                            The fifth and final studio album featuring <span class="text-zinc-200 font-medium">"Drag Me Down"</span> and <span class="text-zinc-200 font-medium">"Perfect"</span>.
+                        </p>
+                    </div>
+                    <div class="relative z-10 mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500 group-hover:text-crimson-400 transition-colors">
+                        <span class="uppercase tracking-wider font-semibold">Final Studio Album</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-zinc-950/60">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+            <p class="font-display font-semibold tracking-wider uppercase text-zinc-400">One Direction • 2010 – 2016</p>
+            <p>Tribute Editorial Showcase</p>
+        </div>
+    </footer>
+
+    <!-- Subtle Custom Toast Message Box (replaces alert()) -->
+    <div id="album-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[90%] max-w-md">
+        <div class="glass-card border border-crimson-500/40 rounded-2xl px-5 py-4 shadow-2xl flex items-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-crimson-500 mt-1.5 shrink-0"></span>
+            <div>
+                <h4 id="toast-title" class="font-display font-bold text-white text-sm"></h4>
+                <p id="toast-desc" class="text-xs text-zinc-300 mt-0.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const bar = document.getElementById('progress-bar');
+            if (bar) bar.style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for Smooth Scroll Reveals
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Interactive Album Card Toast Feedback (No alert())
+        let toastTimeout;
+        const toast = document.getElementById('album-toast');
+        const toastTitle = document.getElementById('toast-title');
+        const toastDesc = document.getElementById('toast-desc');
+
+        document.querySelectorAll('.album-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.getAttribute('data-album');
+                const desc = card.getAttribute('data-desc');
+                toastTitle.textContent = title;
+                toastDesc.textContent = desc;
+
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-4');
+                }, 3200);
+            });
+        });
+    </script>
+</body>
+</html>

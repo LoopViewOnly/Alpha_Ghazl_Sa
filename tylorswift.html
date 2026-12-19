@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taylor Swift — Liner Notes &amp; Discography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Design tokens for the warm liner-notes / vinyl-sleeve palette */
+        :root {
+            --paper: #f6f0e6;
+            --paper-card: #fffcf7;
+            --ink: #1b1716;
+            --ink-soft: #5c524c;
+            --wine: #6e1f2a;
+            --wine-hover: #53151e;
+            --rule: rgba(27, 23, 22, 0.12);
+            --shadow-card: 0 18px 42px rgba(27, 23, 22, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 6%, rgba(110, 31, 42, 0.11), transparent 38%),
+                radial-gradient(circle at 92% 14%, rgba(212, 163, 89, 0.18), transparent 42%),
+                var(--paper);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-editorial {
+            font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+        }
+
+        .liner-card {
+            background: var(--paper-card);
+            border: 1px solid var(--rule);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Era color stripe on the left edge of each album card */
+        .album-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .album-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 6px;
+            background: var(--era, var(--wine));
+        }
+
+        .album-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(27, 23, 22, 0.11);
+            border-color: rgba(27, 23, 22, 0.24);
+        }
+
+        /* Filter pill active state */
+        .filter-btn[aria-pressed="true"] {
+            background-color: var(--wine);
+            color: #ffffff;
+            border-color: var(--wine);
+        }
+    </style>
+</head>
+<body class="px-4 py-6 sm:px-6 sm:py-10">
+    <div class="mx-auto w-full max-w-5xl">
+        <!-- Sticky Jump & Quick Search Bar -->
+        <nav
+            aria-label="Section navigation and discography filter"
+            class="sticky top-3 z-30 mb-6 flex flex-col gap-3 rounded-2xl border border-[var(--rule)] bg-[#fffcf7]/90 px-4 py-3 shadow-sm backdrop-blur-md md:flex-row md:items-center md:justify-between"
+        >
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+                <a
+                    href="#life"
+                    class="rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3.5 py-2 text-[var(--ink)] transition hover:border-[var(--wine)] hover:bg-[var(--wine)] hover:text-white"
+                >
+                    Her Life
+                </a>
+                <a
+                    href="#discography"
+                    class="rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3.5 py-2 text-[var(--ink)] transition hover:border-[var(--wine)] hover:bg-[var(--wine)] hover:text-white"
+                >
+                    Discography
+                </a>
+            </div>
+
+            <div class="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center md:max-w-md md:justify-end">
+                <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter albums by release type">
+                    <button
+                        type="button"
+                        data-filter="all"
+                        aria-pressed="true"
+                        class="filter-btn rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition"
+                    >
+                        All
+                    </button>
+                    <button
+                        type="button"
+                        data-filter="studio"
+                        aria-pressed="false"
+                        class="filter-btn rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition"
+                    >
+                        Studio
+                    </button>
+                    <button
+                        type="button"
+                        data-filter="re-recording"
+                        aria-pressed="false"
+                        class="filter-btn rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition"
+                    >
+                        Taylor's Version
+                    </button>
+                </div>
+
+                <label class="relative flex-1 sm:max-w-[190px]">
+                    <span class="sr-only">Search albums</span>
+                    <input
+                        id="album-search"
+                        type="search"
+                        placeholder="Search albums..."
+                        class="w-full rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3.5 py-1.5 text-xs text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:border-[var(--wine)] focus:outline-none"
+                    >
+                </label>
+            </div>
+        </nav>
+
+        <!-- Two-Column Editorial Masthead -->
+        <header class="liner-card mb-7 grid grid-cols-1 items-center gap-7 rounded-3xl p-6 sm:p-9 md:grid-cols-[260px_1fr]">
+            <div class="relative mx-auto w-full max-w-[260px]">
+                <img
+                    src="https://i.scdn.co/image/ab67616d0000b2732f8c0fd72a80a93f8c53b96c"
+                    alt="Taylor Swift cover artwork"
+                    class="aspect-square w-full rounded-2xl object-cover shadow-lg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/520x520/6e1f2a/fffcf7?text=Taylor+Swift';"
+                >
+                <span class="absolute bottom-3 left-3 rounded-full bg-[#1b1716]/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white backdrop-blur-sm">
+                    Liner Notes
+                </span>
+            </div>
+
+            <div>
+                <p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--wine)]">
+                    Artist Profile &amp; Archive
+                </p>
+                <h1 class="font-editorial mb-4 text-4xl font-semibold tracking-tight text-[var(--ink)] sm:text-5xl">
+                    Taylor Swift
+                </h1>
+                <p class="text-base leading-relaxed text-[var(--ink-soft)]">
+                    Taylor Alison Swift (born December 13, 1989) is an American singer-songwriter.
+                    An influential figure in popular culture, Swift is known for her autobiographical
+                    songwriting and artistic reinventions. She is the highest-grossing live music artist,
+                    the wealthiest female musician, and one of the best-selling music artists of all time.
+                </p>
+            </div>
+        </header>
+
+        <main class="space-y-7">
+            <!-- Biography Section -->
+            <section id="life" class="liner-card rounded-3xl p-6 sm:p-9">
+                <div class="mb-5 flex items-baseline gap-3 border-b border-[var(--rule)] pb-3.5">
+                    <span class="text-xs font-bold tracking-widest text-[var(--wine)]">01</span>
+                    <h2 class="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
+                        Her Life
+                    </h2>
+                </div>
+                <p class="font-editorial text-base leading-8 text-[var(--ink-soft)] sm:text-lg">
+                    Taylor Alison Swift was born on December 13, 1989, in West Reading, Pennsylvania.
+                    She is named after the singer-songwriter James Taylor; her parents chose a unisex name,
+                    hoping it would help her succeed in business. Her father, Scott Kingsley Swift, was a
+                    stockbroker for Merrill Lynch, and her mother, Andrea Gardner Swift (née Finlay), worked
+                    as a mutual fund marketing executive. Swift's younger brother, Austin, is an actor who
+                    manages her film projects. Taylor and Austin are of Scottish, English, and German descent,
+                    with distant Irish and Italian ancestry; they are paternal great-great-grandchildren of
+                    Charles Carmine Antonio Baldi, a prominent Philadelphia businessman. Their maternal
+                    grandmother, Marjorie Finlay (née Moehlenkamp), was an opera singer whose singing in
+                    church became one of Swift's earliest memories of music.
+                </p>
+            </section>
+
+            <!-- Discography Section -->
+            <section id="discography" class="liner-card rounded-3xl p-6 sm:p-9">
+                <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--rule)] pb-3.5">
+                    <div class="flex items-baseline gap-3">
+                        <span class="text-xs font-bold tracking-widest text-[var(--wine)]">02</span>
+                        <h2 class="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
+                            Her Albums
+                        </h2>
+                    </div>
+                    <p id="results-count" class="text-xs font-medium uppercase tracking-wider text-[var(--ink-soft)]">
+                        Showing 16 albums
+                    </p>
+                </div>
+
+                <!-- Studio Albums -->
+                <div id="studio-group" class="mb-8">
+                    <h3 class="mb-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--wine)]">
+                        Studio Albums (Chronological)
+                    </h3>
+                    <ul id="studio-list" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"></ul>
+                </div>
+
+                <!-- Re-Recordings -->
+                <div id="re-recording-group">
+                    <h3 class="mb-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--wine)]">
+                        Taylor's Version Re-Recordings
+                    </h3>
+                    <ul id="re-recording-list" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2"></ul>
+                </div>
+
+                <!-- Empty State -->
+                <div
+                    id="empty-state"
+                    class="mt-6 hidden rounded-2xl border border-dashed border-[var(--rule)] bg-[var(--paper)] px-4 py-8 text-center text-sm text-[var(--ink-soft)]"
+                >
+                    No albums match your current filter or search term.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            // Discography data with era accent colors
+            const ALBUMS = [
+                { title: "Taylor Swift", year: "2006", type: "studio", era: "#588b8b" },
+                { title: "Fearless", year: "2008", type: "studio", era: "#d4a359" },
+                { title: "Speak Now", year: "2010", type: "studio", era: "#7b4b94" },
+                { title: "Red", year: "2012", type: "studio", era: "#9e2a2b" },
+                { title: "1989", year: "2014", type: "studio", era: "#5aa9e6" },
+                { title: "reputation", year: "2017", type: "studio", era: "#2b2d42" },
+                { title: "Lover", year: "2019", type: "studio", era: "#e5989b" },
+                { title: "folklore", year: "2020", type: "studio", era: "#6b705c" },
+                { title: "evermore", year: "2020", type: "studio", era: "#b5651d" },
+                { title: "Midnights", year: "2022", type: "studio", era: "#1d3557" },
+                { title: "The Tortured Poets Department", year: "2024", type: "studio", era: "#5c5752" },
+                { title: "The Life of a Showgirl", year: "2025", type: "studio", era: "#c85a32" },
+                { title: "Fearless (Taylor's Version)", year: "2021", type: "re-recording", era: "#d4a359" },
+                { title: "Red (Taylor's Version)", year: "2021", type: "re-recording", era: "#9e2a2b" },
+                { title: "Speak Now (Taylor's Version)", year: "2023", type: "re-recording", era: "#7b4b94" },
+                { title: "1989 (Taylor's Version)", year: "2023", type: "re-recording", era: "#5aa9e6" }
+            ];
+
+            const studioList = document.getElementById("studio-list");
+            const reRecordingList = document.getElementById("re-recording-list");
+            const studioGroup = document.getElementById("studio-group");
+            const reRecordingGroup = document.getElementById("re-recording-group");
+            const emptyState = document.getElementById("empty-state");
+            const resultsCount = document.getElementById("results-count");
+            const searchInput = document.getElementById("album-search");
+            const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+            let activeFilter = "all";
+            let searchQuery = "";
+
+            function createAlbumCard(album) {
+                const li = document.createElement("li");
+                li.className = "album-card flex flex-col gap-1 rounded-2xl border border-[var(--rule)] bg-[var(--paper)] py-3.5 pr-4 pl-5";
+                li.style.setProperty("--era", album.era);
+
+                const topRow = document.createElement("div");
+                topRow.className = "flex items-center justify-between gap-2";
+
+                const yearSpan = document.createElement("span");
+                yearSpan.className = "text-xs font-bold tracking-wider text-[var(--ink-soft)]";
+                yearSpan.textContent = album.year;
+
+                const badge = document.createElement("span");
+                badge.className = "rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide";
+                if (album.type === "re-recording") {
+                    badge.className += " bg-[#6e1f2a]/10 text-[var(--wine)]";
+                    badge.textContent = "Taylor's Version";
+                } else {
+                    badge.className += " bg-[#1b1716]/5 text-[var(--ink-soft)]";
+                    badge.textContent = "Studio";
+                }
+
+                const titleEl = document.createElement("strong");
+                titleEl.className = "font-editorial text-base font-semibold leading-snug text-[var(--ink)]";
+                titleEl.textContent = album.title;
+
+                topRow.appendChild(yearSpan);
+                topRow.appendChild(badge);
+                li.appendChild(topRow);
+                li.appendChild(titleEl);
+                return li;
+            }
+
+            function renderAlbums() {
+                const normalizedQuery = searchQuery.trim().toLowerCase();
+
+                const matches = ALBUMS.filter((album) => {
+                    const matchesType = activeFilter === "all" || album.type === activeFilter;
+                    const matchesText =
+                        !normalizedQuery ||
+                        album.title.toLowerCase().includes(normalizedQuery) ||
+                        album.year.includes(normalizedQuery);
+                    return matchesType && matchesText;
+                });
+
+                const studioMatches = matches.filter((a) => a.type === "studio");
+                const reRecordingMatches = matches.filter((a) => a.type === "re-recording");
+
+                studioList.innerHTML = "";
+                reRecordingList.innerHTML = "";
+
+                studioMatches.forEach((album) => studioList.appendChild(createAlbumCard(album)));
+                reRecordingMatches.forEach((album) => reRecordingList.appendChild(createAlbumCard(album)));
+
+                studioGroup.classList.toggle("hidden", studioMatches.length === 0);
+                reRecordingGroup.classList.toggle("hidden", reRecordingMatches.length === 0);
+                emptyState.classList.toggle("hidden", matches.length > 0);
+
+                const total = matches.length;
+                resultsCount.textContent = `Showing ${total} ${total === 1 ? "album" : "albums"}`;
+            }
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeFilter = btn.dataset.filter;
+                    filterButtons.forEach((b) => {
+                        b.setAttribute("aria-pressed", String(b === btn));
+                    });
+                    renderAlbums();
+                });
+            });
+
+            searchInput.addEventListener("input", (event) => {
+                searchQuery = event.target.value;
+                renderAlbums();
+            });
+
+            renderAlbums();
+        })();
+    </script>
+</body>
+</html>

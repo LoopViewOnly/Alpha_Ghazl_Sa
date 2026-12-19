@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artists Hub — Index</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-top: #1a1f33;
+            --bg-bottom: #0b0d14;
+            --surface: rgba(21, 24, 34, 0.88);
+            --border: rgba(255, 255, 255, 0.09);
+            --ink: #eef1f8;
+            --muted: #9ea7bc;
+            --accent: #9bb8fa;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(900px circle at 15% -5%, rgba(155, 184, 250, 0.18), transparent 55%),
+                radial-gradient(750px circle at 85% 15%, rgba(244, 114, 182, 0.14), transparent 55%),
+                radial-gradient(circle at top, var(--bg-top), var(--bg-bottom) 68%);
+            color: var(--ink);
+        }
+
+        .font-display {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased px-4 py-10 sm:py-14">
+    <div class="mx-auto w-full max-w-5xl">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[var(--border)]">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+                    Music Archive
+                </span>
+                <h1 class="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
+                    Artists Index
+                </h1>
+                <p class="mt-2 text-sm sm:text-base text-[var(--muted)] max-w-xl">
+                    Browse featured artists, album artwork, and biography pages from one central hub.
+                </p>
+            </div>
+
+            <div class="w-full md:w-72">
+                <label for="artist-search" class="sr-only">Search artists</label>
+                <input
+                    id="artist-search"
+                    type="search"
+                    placeholder="Filter by artist or genre..."
+                    class="w-full rounded-xl border border-white/10 bg-[var(--surface)] px-4 py-2.5 text-sm text-white placeholder-[var(--muted)] outline-none transition focus:border-[var(--accent)]"
+                >
+            </div>
+        </header>
+
+        <!-- Artists Grid -->
+        <main id="artists-grid" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- One Direction -->
+            <article
+                data-artist="one direction pop boy band uk"
+                class="group flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition hover:-translate-y-1 hover:border-white/25"
+            >
+                <div class="aspect-square w-full overflow-hidden bg-white/[0.03]">
+                    <img
+                        src="https://cdn-images.dzcdn.net/images/cover/95f254f5a4b63ed50250e64386343ec8/0x1900-000000-80-0-0.jpg"
+                        alt="One Direction featured album cover"
+                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/151822/eef1f8?text=One+Direction';"
+                    >
+                </div>
+                <div class="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-sky-300">Pop · Group</span>
+                            <span class="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-xs text-[var(--muted)]">2010–2016</span>
+                        </div>
+                        <h2 class="mt-2 font-display text-2xl font-bold text-white">One Direction</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                            British-Irish pop boy band formed on The X Factor, known for global stadium tours and multi-platinum albums.
+                        </p>
+                    </div>
+                    <a
+                        href="OneD.html"
+                        class="mt-5 inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.12]"
+                    >
+                        Open Profile
+                    </a>
+                </div>
+            </article>
+
+            <!-- Shawn Mendes -->
+            <article
+                data-artist="shawn mendes pop singer songwriter canada"
+                class="group flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition hover:-translate-y-1 hover:border-white/25"
+            >
+                <div class="aspect-square w-full overflow-hidden bg-white/[0.03]">
+                    <img
+                        src="https://i.abcnewsfe.com/a/4f991ee0-4810-40d1-941a-756de2ec2756/shawn-mendes-gty-jt-250529_1748548510437_hpMain_1x1.jpg?w=992"
+                        alt="Shawn Mendes portrait"
+                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/151822/eef1f8?text=Shawn+Mendes';"
+                    >
+                </div>
+                <div class="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-[#9bb8fa]">Pop · Singer</span>
+                            <span class="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-xs text-[var(--muted)]">b. 1998</span>
+                        </div>
+                        <h2 class="mt-2 font-display text-2xl font-bold text-white">Shawn Mendes</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                            Canadian singer-songwriter who rose from Vine and YouTube covers to headline arenas worldwide.
+                        </p>
+                    </div>
+                    <a
+                        href="shawn_Mn.html"
+                        class="mt-5 inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.12]"
+                    >
+                        Open Profile
+                    </a>
+                </div>
+            </article>
+
+            <!-- Taylor Swift -->
+            <article
+                data-artist="taylor swift pop eras singer songwriter us"
+                class="group flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition hover:-translate-y-1 hover:border-white/25"
+            >
+                <div class="aspect-square w-full overflow-hidden bg-white/[0.03]">
+                    <img
+                        src="https://i.scdn.co/image/ab67616d0000b2732f8c0fd72a80a93f8c53b96c"
+                        alt="Taylor Swift album cover artwork"
+                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/151822/eef1f8?text=Taylor+Swift';"
+                    >
+                </div>
+                <div class="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-pink-300">Pop · Eras</span>
+                            <span class="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-xs text-[var(--muted)]">b. 1989</span>
+                        </div>
+                        <h2 class="mt-2 font-display text-2xl font-bold text-white">Taylor Swift</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                            Record-breaking singer-songwriter known for narrative albums, re-recordings, and multi-era reinventions.
+                        </p>
+                    </div>
+                    <a
+                        href="tylorswift.html"
+                        class="mt-5 inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.12]"
+                    >
+                        Open Profile
+                    </a>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('artist-search');
+        const cards = document.querySelectorAll('#artists-grid article');
+
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            cards.forEach((card) => {
+                const match = card.dataset.artist.includes(q);
+                card.classList.toggle('hidden', !match);
+            });
+        });
+    </script>
+</body>
+</html>
